@@ -1,0 +1,1557 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JavaScript Practice Hub</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&amp;family=JetBrains+Mono:wght@400;500;700&amp;family=Outfit:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+  :root {
+    --bg: #FFF8EC;
+    --surface: #FFFFFF;
+    --ink: #1A1A2E;
+    --accent: #FFD60A;
+    --secondary: #6366F1;
+    --success: #10B981;
+    --border: #1A1A2E;
+  }
+  html, body { height: 100%; }
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    background-image:
+      radial-gradient(circle at 15% 20%, rgba(255, 214, 10, 0.15) 0%, transparent 40%),
+      radial-gradient(circle at 85% 80%, rgba(99, 102, 241, 0.1) 0%, transparent 40%);
+  }
+  .font-serif { font-family: 'Fraunces', serif; }
+  .font-mono { font-family: 'JetBrains Mono', monospace; }
+
+  .brutal-border { border: 2px solid var(--ink); }
+  .brutal-card {
+    border: 2px solid var(--ink);
+    box-shadow: 6px 6px 0 var(--ink);
+    transition: transform 0.15s, box-shadow 0.15s;
+    background: var(--surface);
+  }
+  .brutal-card:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 8px 8px 0 var(--ink);
+  }
+  .brutal-btn {
+    border: 2px solid var(--ink);
+    box-shadow: 4px 4px 0 var(--ink);
+    transition: all 0.12s;
+    font-weight: 600;
+  }
+  .brutal-btn:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 var(--ink);
+  }
+  .brutal-btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: 0 0 0 var(--ink);
+  }
+  .brutal-btn-sm {
+    border: 2px solid var(--ink);
+    box-shadow: 2px 2px 0 var(--ink);
+    transition: all 0.12s;
+    font-weight: 600;
+  }
+  .brutal-btn-sm:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 3px 3px 0 var(--ink);
+  }
+  .brutal-btn-sm:active {
+    transform: translate(1px, 1px);
+    box-shadow: 0 0 0 var(--ink);
+  }
+
+  /* Flashcard flip */
+  .flashcard-container { perspective: 1000px; }
+  .flashcard {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    transform-style: preserve-3d;
+    cursor: pointer;
+  }
+  .flashcard.flipped { transform: rotateY(180deg); }
+  .flashcard-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+    border: 2px solid var(--ink);
+    box-shadow: 6px 6px 0 var(--ink);
+    background: var(--surface);
+  }
+  .flashcard-back { transform: rotateY(180deg); background: #FFD60A; }
+
+  /* Code block */
+  .code-block {
+    background: #1A1A2E;
+    color: #FFD60A;
+    font-family: 'JetBrains Mono', monospace;
+    padding: 1rem;
+    border: 2px solid var(--ink);
+    font-size: 0.85rem;
+    overflow-x: auto;
+    white-space: pre;
+  }
+
+  /* Pills */
+  .pill {
+    display: inline-block;
+    padding: 0.2rem 0.65rem;
+    border: 2px solid var(--ink);
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .pill-easy { background: #B8F2B8; }
+  .pill-medium { background: #FFD60A; }
+  .pill-hard { background: #FFB4B4; }
+
+  /* Page transitions */
+  .page { display: none; animation: fadeIn 0.3s ease-out; }
+  .page.active { display: block; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Nav active state */
+  .nav-btn.active {
+    background: var(--ink);
+    color: var(--accent);
+  }
+
+  /* Progress bar */
+  .progress-track {
+    border: 2px solid var(--ink);
+    background: var(--surface);
+    height: 24px;
+    overflow: hidden;
+    position: relative;
+  }
+  .progress-fill {
+    height: 100%;
+    background: repeating-linear-gradient(
+      45deg,
+      #FFD60A,
+      #FFD60A 8px,
+      #FFC700 8px,
+      #FFC700 16px
+    );
+    transition: width 0.5s ease-out;
+  }
+
+  /* Hero decorations */
+  .squiggle {
+    display: inline-block;
+    vertical-align: middle;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 12px; height: 12px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--ink); border: 2px solid var(--bg); }
+
+  /* Textarea */
+  .try-textarea {
+    font-family: 'JetBrains Mono', monospace;
+    background: #F7F2E4;
+    border: 2px solid var(--ink);
+    padding: 0.75rem;
+    width: 100%;
+    resize: vertical;
+    font-size: 0.85rem;
+  }
+  .try-textarea:focus {
+    outline: none;
+    box-shadow: 3px 3px 0 var(--ink);
+  }
+
+  .solution-box {
+    background: #1A1A2E;
+    color: #FFD60A;
+    border: 2px solid var(--ink);
+    padding: 1rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    white-space: pre-wrap;
+    overflow-x: auto;
+  }
+
+  .hidden-section { display: none; }
+
+  /* Shake animation for wrong */
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
+  }
+  .shake { animation: shake 0.3s; }
+
+  /* Star for rating */
+  .difficulty-stars { letter-spacing: 2px; }
+
+  /* Marquee decorative strip */
+  .stripe-bar {
+    background: repeating-linear-gradient(
+      -45deg,
+      var(--ink),
+      var(--ink) 12px,
+      var(--accent) 12px,
+      var(--accent) 24px
+    );
+    height: 18px;
+    border-top: 2px solid var(--ink);
+    border-bottom: 2px solid var(--ink);
+  }
+
+  details > summary { list-style: none; cursor: pointer; }
+  details > summary::-webkit-details-marker { display: none; }
+
+  /* Mobile nav */
+  @media (max-width: 768px) {
+    .desktop-nav { display: none; }
+  }
+  @media (min-width: 769px) {
+    .mobile-nav-toggle { display: none; }
+  }
+</style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full">
+  <div class="min-h-full w-full flex flex-col"><!-- ======= HEADER ======= -->
+   <header class="brutal-border border-t-0 border-l-0 border-r-0 bg-white sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 md:px-8 py-4 flex items-center justify-between gap-4"><button onclick="navigateTo('home')" class="flex items-center gap-3 group">
+      <div class="w-11 h-11 bg-[#FFD60A] brutal-border flex items-center justify-center font-mono font-bold text-xl">
+       JS
+      </div>
+      <div class="text-left">
+       <div id="headerTitle" class="font-serif font-extrabold text-lg md:text-xl leading-none">
+        JavaScript Practice Hub
+       </div>
+       <div id="headerTagline" class="text-xs text-gray-600 mt-0.5">
+        Learn · Practice · Master
+       </div>
+      </div></button> <!-- Desktop nav -->
+     <nav class="desktop-nav flex items-center gap-1"><button onclick="navigateTo('home')" class="nav-btn px-3 py-2 text-sm font-medium hover:bg-gray-100" data-page="home">Home</button> <button onclick="navigateTo('exercises')" class="nav-btn px-3 py-2 text-sm font-medium hover:bg-gray-100" data-page="exercises">Exercises</button> <button onclick="navigateTo('problems')" class="nav-btn px-3 py-2 text-sm font-medium hover:bg-gray-100" data-page="problems">Problems</button> <button onclick="navigateTo('projects')" class="nav-btn px-3 py-2 text-sm font-medium hover:bg-gray-100" data-page="projects">Projects</button> <button onclick="navigateTo('flashcards')" class="nav-btn px-3 py-2 text-sm font-medium hover:bg-gray-100" data-page="flashcards">Flashcards</button> <button onclick="navigateTo('random')" class="nav-btn px-3 py-2 text-sm font-medium hover:bg-gray-100" data-page="random">Random Q</button> <button onclick="navigateTo('progress')" class="nav-btn px-3 py-2 text-sm font-medium hover:bg-gray-100" data-page="progress">Progress</button>
+     </nav><!-- Mobile toggle --> <button id="mobileNavToggle" class="mobile-nav-toggle brutal-btn-sm bg-[#FFD60A] p-2"> <i data-lucide="menu"></i> </button>
+    </div><!-- Mobile nav dropdown -->
+    <div id="mobileNav" class="hidden md:hidden brutal-border border-t border-l-0 border-r-0 border-b-0 bg-white">
+     <div class="flex flex-col p-2 gap-1"><button onclick="navigateTo('home'); toggleMobileNav()" class="nav-btn text-left px-4 py-2 text-sm font-medium hover:bg-gray-100" data-page="home">Home</button> <button onclick="navigateTo('exercises'); toggleMobileNav()" class="nav-btn text-left px-4 py-2 text-sm font-medium hover:bg-gray-100" data-page="exercises">Daily Exercises</button> <button onclick="navigateTo('problems'); toggleMobileNav()" class="nav-btn text-left px-4 py-2 text-sm font-medium hover:bg-gray-100" data-page="problems">Problem Solving</button> <button onclick="navigateTo('projects'); toggleMobileNav()" class="nav-btn text-left px-4 py-2 text-sm font-medium hover:bg-gray-100" data-page="projects">Mini Projects</button> <button onclick="navigateTo('flashcards'); toggleMobileNav()" class="nav-btn text-left px-4 py-2 text-sm font-medium hover:bg-gray-100" data-page="flashcards">Flashcards</button> <button onclick="navigateTo('random'); toggleMobileNav()" class="nav-btn text-left px-4 py-2 text-sm font-medium hover:bg-gray-100" data-page="random">Random Questions</button> <button onclick="navigateTo('progress'); toggleMobileNav()" class="nav-btn text-left px-4 py-2 text-sm font-medium hover:bg-gray-100" data-page="progress">Progress Tracker</button>
+     </div>
+    </div>
+    <div class="stripe-bar"></div>
+   </header><!-- ======= MAIN ======= -->
+   <main class="flex-1 w-full">
+    <div class="max-w-7xl mx-auto px-4 md:px-8 py-8 md:py-12"><!-- ============ HOME PAGE ============ -->
+     <section id="page-home" class="page active">
+      <div class="grid md:grid-cols-5 gap-6 md:gap-10 items-center mb-12">
+       <div class="md:col-span-3">
+        <div class="inline-block pill bg-[#FFD60A] mb-4">
+         📚 Free · Beginner Friendly
+        </div>
+        <h1 id="heroTitle" class="font-serif font-extrabold text-4xl md:text-6xl lg:text-7xl leading-none mb-5">Learn <span class="italic">JavaScript</span><br>
+          the <span class="bg-[#FFD60A] brutal-border px-2 inline-block">hands-on</span> way.</h1>
+        <p id="heroDescription" class="text-lg text-gray-700 mb-6 max-w-xl">Your personal dashboard to practice daily drills, solve challenges, flip flashcards, and build real projects — all in one place.</p>
+        <div class="flex flex-wrap gap-3"><button onclick="navigateTo('exercises')" class="brutal-btn bg-[#1A1A2E] text-white px-6 py-3"> Start Learning → </button> <button onclick="navigateTo('flashcards')" class="brutal-btn bg-white px-6 py-3"> Try Flashcards </button>
+        </div>
+       </div>
+       <div class="md:col-span-2">
+        <div class="brutal-card p-5 bg-[#1A1A2E]">
+         <div class="flex items-center gap-2 mb-3">
+          <div class="w-3 h-3 rounded-full bg-red-400 brutal-border"></div>
+          <div class="w-3 h-3 rounded-full bg-yellow-400 brutal-border"></div>
+          <div class="w-3 h-3 rounded-full bg-green-400 brutal-border"></div><span class="font-mono text-xs text-gray-400 ml-2">hello.js</span>
+         </div>
+         <pre class="font-mono text-sm text-[#FFD60A] leading-relaxed"><span class="text-gray-500">// Your journey begins</span>
+<span class="text-pink-300">const</span> you = {
+  level: <span class="text-green-300">'beginner'</span>,
+  goal:  <span class="text-green-300">'JS master'</span>,
+  learn: () =&gt; {
+    <span class="text-pink-300">return</span> practice + fun;
+  }
+};
+
+you.<span class="text-blue-300">learn</span>(); <span class="text-gray-500">// ✨</span></pre>
+        </div>
+       </div>
+      </div><!-- Stats strip -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
+       <div class="brutal-card p-5">
+        <div class="font-serif text-4xl font-extrabold">
+         25+
+        </div>
+        <div class="text-sm text-gray-600 mt-1">
+         Daily Exercises
+        </div>
+       </div>
+       <div class="brutal-card p-5 bg-[#FFD60A]">
+        <div class="font-serif text-4xl font-extrabold">
+         15
+        </div>
+        <div class="text-sm text-gray-800 mt-1">
+         Problem Challenges
+        </div>
+       </div>
+       <div class="brutal-card p-5">
+        <div class="font-serif text-4xl font-extrabold">
+         20+
+        </div>
+        <div class="text-sm text-gray-600 mt-1">
+         Flashcards
+        </div>
+       </div>
+       <div class="brutal-card p-5 bg-[#1A1A2E] text-white">
+        <div class="font-serif text-4xl font-extrabold text-[#FFD60A]">
+         4
+        </div>
+        <div class="text-sm text-gray-300 mt-1">
+         Mini Projects
+        </div>
+       </div>
+      </div><!-- Feature grid -->
+      <h2 class="font-serif font-extrabold text-3xl md:text-4xl mb-6">Explore the hub</h2>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5"><button onclick="navigateTo('exercises')" class="brutal-card p-6 text-left">
+        <div class="w-12 h-12 bg-[#FFD60A] brutal-border flex items-center justify-center mb-4"><i data-lucide="dumbbell"></i>
+        </div><h3 class="font-serif font-bold text-xl mb-2">Daily Exercises</h3><p class="text-sm text-gray-600">Variables, loops, arrays, functions &amp; objects. Bite-sized drills.</p></button> <button onclick="navigateTo('problems')" class="brutal-card p-6 text-left">
+        <div class="w-12 h-12 bg-[#6366F1] brutal-border flex items-center justify-center mb-4 text-white"><i data-lucide="puzzle"></i>
+        </div><h3 class="font-serif font-bold text-xl mb-2">Problem Solving</h3><p class="text-sm text-gray-600">FizzBuzz, palindromes, reversing strings — classic coding puzzles.</p></button> <button onclick="navigateTo('projects')" class="brutal-card p-6 text-left">
+        <div class="w-12 h-12 bg-[#B8F2B8] brutal-border flex items-center justify-center mb-4"><i data-lucide="hammer"></i>
+        </div><h3 class="font-serif font-bold text-xl mb-2">Mini Projects</h3><p class="text-sm text-gray-600">Build a to-do app, calculator, quiz — step by step.</p></button> <button onclick="navigateTo('flashcards')" class="brutal-card p-6 text-left">
+        <div class="w-12 h-12 bg-[#FFB4B4] brutal-border flex items-center justify-center mb-4"><i data-lucide="layers"></i>
+        </div><h3 class="font-serif font-bold text-xl mb-2">Flashcards</h3><p class="text-sm text-gray-600">Flip cards to memorize key JS concepts fast.</p></button> <button onclick="navigateTo('random')" class="brutal-card p-6 text-left">
+        <div class="w-12 h-12 bg-[#1A1A2E] text-[#FFD60A] brutal-border flex items-center justify-center mb-4"><i data-lucide="shuffle"></i>
+        </div><h3 class="font-serif font-bold text-xl mb-2">Random Questions</h3><p class="text-sm text-gray-600">Get surprised with a fresh question every click.</p></button> <button onclick="navigateTo('progress')" class="brutal-card p-6 text-left">
+        <div class="w-12 h-12 bg-[#A78BFA] brutal-border flex items-center justify-center mb-4"><i data-lucide="trending-up"></i>
+        </div><h3 class="font-serif font-bold text-xl mb-2">Progress Tracker</h3><p class="text-sm text-gray-600">See how far you've come. Everything saved locally.</p></button>
+      </div>
+     </section><!-- ============ EXERCISES PAGE ============ -->
+     <section id="page-exercises" class="page">
+      <div class="mb-8">
+       <div class="pill bg-[#FFD60A] mb-3">
+        🏋️ Daily Drills
+       </div>
+       <h1 class="font-serif font-extrabold text-4xl md:text-5xl mb-3">Daily Exercises</h1>
+       <p class="text-gray-700 max-w-2xl">Pick a topic and sharpen your fundamentals. Try the exercise, then reveal the solution.</p>
+      </div><!-- Topic tabs -->
+      <div id="exerciseTabs" class="flex flex-wrap gap-2 mb-6"></div><!-- Exercise list -->
+      <div id="exerciseList" class="space-y-5"></div>
+     </section><!-- ============ PROBLEMS PAGE ============ -->
+     <section id="page-problems" class="page">
+      <div class="mb-8">
+       <div class="pill bg-[#6366F1] text-white mb-3">
+        🧩 Challenges
+       </div>
+       <h1 class="font-serif font-extrabold text-4xl md:text-5xl mb-3">Problem Solving</h1>
+       <p class="text-gray-700 max-w-2xl">Classic coding challenges to build your problem-solving muscle.</p>
+      </div><!-- Difficulty filter -->
+      <div class="flex flex-wrap gap-2 mb-6"><button class="diff-filter brutal-btn-sm bg-[#FFD60A] px-4 py-2 text-sm active-filter" data-diff="all">All</button> <button class="diff-filter brutal-btn-sm bg-white px-4 py-2 text-sm" data-diff="easy">Easy</button> <button class="diff-filter brutal-btn-sm bg-white px-4 py-2 text-sm" data-diff="medium">Medium</button> <button class="diff-filter brutal-btn-sm bg-white px-4 py-2 text-sm" data-diff="hard">Hard</button>
+      </div>
+      <div id="problemList" class="grid md:grid-cols-2 gap-5"></div>
+     </section><!-- ============ PROJECTS PAGE ============ -->
+     <section id="page-projects" class="page">
+      <div class="mb-8">
+       <div class="pill bg-[#B8F2B8] mb-3">
+        🛠️ Build
+       </div>
+       <h1 class="font-serif font-extrabold text-4xl md:text-5xl mb-3">Mini Projects</h1>
+       <p class="text-gray-700 max-w-2xl">Guided builds that take you from blank file to finished app.</p>
+      </div>
+      <div id="projectList" class="space-y-6"></div>
+     </section><!-- ============ FLASHCARDS PAGE ============ -->
+     <section id="page-flashcards" class="page">
+      <div class="mb-8">
+       <div class="pill bg-[#FFB4B4] mb-3">
+        🃏 Memorize
+       </div>
+       <h1 class="font-serif font-extrabold text-4xl md:text-5xl mb-3">Flashcards</h1>
+       <p class="text-gray-700 max-w-2xl">Click the card to flip. Mark easy or hard to track your confidence.</p>
+      </div>
+      <div class="max-w-2xl mx-auto"><!-- Counter -->
+       <div class="flex items-center justify-between mb-4 text-sm"><span class="font-mono">Card <span id="flashCurrent" class="font-bold">1</span> / <span id="flashTotal">0</span></span> <span id="flashDeckStatus" class="text-gray-600"></span>
+       </div><!-- Flashcard -->
+       <div class="flashcard-container mb-6" style="height: 340px;">
+        <div id="flashcard" class="flashcard" onclick="flipCard()">
+         <div class="flashcard-face">
+          <div class="text-xs uppercase tracking-widest text-gray-500 mb-3">
+           Question
+          </div>
+          <div id="flashFront" class="font-serif text-2xl md:text-3xl text-center font-bold">
+           Loading...
+          </div>
+          <div class="mt-6 text-xs text-gray-500">
+           Click to flip ↻
+          </div>
+         </div>
+         <div class="flashcard-face flashcard-back">
+          <div class="text-xs uppercase tracking-widest text-gray-800 mb-3">
+           Answer
+          </div>
+          <div id="flashBack" class="text-base md:text-lg text-center leading-relaxed max-h-full overflow-auto"></div>
+         </div>
+        </div>
+       </div><!-- Actions -->
+       <div class="grid grid-cols-2 gap-3 mb-3"><button onclick="markCard('hard')" class="brutal-btn bg-[#FFB4B4] px-4 py-3"> 😣 Hard </button> <button onclick="markCard('easy')" class="brutal-btn bg-[#B8F2B8] px-4 py-3"> 😎 Easy </button>
+       </div>
+       <div class="grid grid-cols-3 gap-3"><button onclick="prevCard()" class="brutal-btn-sm bg-white px-4 py-3"> ← Previous </button> <button onclick="shuffleDeck()" class="brutal-btn-sm bg-[#FFD60A] px-4 py-3"> 🔀 Shuffle </button> <button onclick="nextCard()" class="brutal-btn-sm bg-white px-4 py-3"> Next → </button>
+       </div><!-- Stats -->
+       <div class="mt-6 grid grid-cols-2 gap-3">
+        <div class="brutal-card p-4 text-center">
+         <div class="text-xs text-gray-600 uppercase tracking-wider mb-1">
+          Easy
+         </div>
+         <div class="font-serif text-3xl font-extrabold" id="easyCount">
+          0
+         </div>
+        </div>
+        <div class="brutal-card p-4 text-center">
+         <div class="text-xs text-gray-600 uppercase tracking-wider mb-1">
+          Hard
+         </div>
+         <div class="font-serif text-3xl font-extrabold" id="hardCount">
+          0
+         </div>
+        </div>
+       </div>
+      </div>
+     </section><!-- ============ RANDOM QUESTIONS PAGE ============ -->
+     <section id="page-random" class="page">
+      <div class="mb-8">
+       <div class="pill bg-[#1A1A2E] text-[#FFD60A] mb-3">
+        🎲 Surprise Me
+       </div>
+       <h1 class="font-serif font-extrabold text-4xl md:text-5xl mb-3">Random Questions</h1>
+       <p class="text-gray-700 max-w-2xl">One click, one fresh JavaScript question. No repeats until you've seen them all.</p>
+      </div>
+      <div class="max-w-3xl mx-auto"><!-- Category filter -->
+       <div class="flex flex-wrap gap-2 mb-5"><button class="cat-filter brutal-btn-sm bg-[#FFD60A] px-3 py-2 text-xs active-filter" data-cat="all">All Topics</button> <button class="cat-filter brutal-btn-sm bg-white px-3 py-2 text-xs" data-cat="basics">Basics</button> <button class="cat-filter brutal-btn-sm bg-white px-3 py-2 text-xs" data-cat="arrays">Arrays</button> <button class="cat-filter brutal-btn-sm bg-white px-3 py-2 text-xs" data-cat="functions">Functions</button> <button class="cat-filter brutal-btn-sm bg-white px-3 py-2 text-xs" data-cat="logic">Logic</button> <button class="cat-filter brutal-btn-sm bg-white px-3 py-2 text-xs" data-cat="dom">DOM</button>
+       </div><!-- Question card -->
+       <div id="randomCard" class="brutal-card p-6 md:p-8 mb-5 min-h-[280px]">
+        <div class="flex items-center justify-between mb-5"><span id="randomCategory" class="pill bg-[#FFD60A]">Ready?</span> <span id="randomDiff" class="text-xs text-gray-600"></span>
+        </div>
+        <div id="randomQuestion" class="font-serif font-bold text-xl md:text-2xl mb-6 leading-snug">
+         Click "Generate Question" to get started →
+        </div>
+        <div id="randomAnswer" class="hidden-section solution-box"></div>
+       </div>
+       <div class="grid grid-cols-1 sm:grid-cols-3 gap-3"><button onclick="generateRandomQuestion()" class="brutal-btn bg-[#1A1A2E] text-white px-4 py-3 sm:col-span-1"> 🎲 Generate </button> <button onclick="toggleRandomAnswer()" class="brutal-btn bg-[#FFD60A] px-4 py-3 sm:col-span-1" id="showAnswerBtn"> Show Answer </button> <button onclick="nextRandomQuestion()" class="brutal-btn bg-white px-4 py-3 sm:col-span-1"> Next → </button>
+       </div>
+       <div class="mt-5 text-center text-sm text-gray-600"><span id="randomProgress">0</span> of <span id="randomTotal">0</span> seen in this round
+       </div>
+      </div>
+     </section><!-- ============ PROGRESS PAGE ============ -->
+     <section id="page-progress" class="page">
+      <div class="mb-8">
+       <div class="pill bg-[#A78BFA] mb-3">
+        📊 Stats
+       </div>
+       <h1 class="font-serif font-extrabold text-4xl md:text-5xl mb-3">Your Progress</h1>
+       <p class="text-gray-700 max-w-2xl">Everything saved in your browser. Keep going!</p>
+      </div><!-- Overall -->
+      <div class="brutal-card p-6 md:p-8 mb-6 bg-[#1A1A2E] text-white">
+       <div class="flex items-center justify-between flex-wrap gap-3 mb-4">
+        <h2 class="font-serif font-bold text-2xl">Overall Completion</h2>
+        <div class="font-mono font-bold text-3xl text-[#FFD60A]" id="overallPercent">
+         0%
+        </div>
+       </div>
+       <div class="progress-track">
+        <div id="overallProgressBar" class="progress-fill" style="width: 0%"></div>
+       </div>
+       <div class="text-sm text-gray-300 mt-3" id="overallSummary">
+        0 items completed
+       </div>
+      </div><!-- Sections -->
+      <div class="grid md:grid-cols-2 gap-5 mb-6">
+       <div class="brutal-card p-6">
+        <div class="flex items-center gap-3 mb-4">
+         <div class="w-10 h-10 bg-[#FFD60A] brutal-border flex items-center justify-center"><i data-lucide="dumbbell"></i>
+         </div>
+         <h3 class="font-serif font-bold text-xl">Exercises</h3>
+        </div>
+        <div class="progress-track mb-2">
+         <div id="exProgress" class="progress-fill" style="width: 0%"></div>
+        </div>
+        <div class="text-sm text-gray-700">
+         <span id="exDone">0</span> / <span id="exTotal">0</span> completed
+        </div>
+       </div>
+       <div class="brutal-card p-6">
+        <div class="flex items-center gap-3 mb-4">
+         <div class="w-10 h-10 bg-[#6366F1] brutal-border flex items-center justify-center text-white"><i data-lucide="puzzle"></i>
+         </div>
+         <h3 class="font-serif font-bold text-xl">Problems</h3>
+        </div>
+        <div class="progress-track mb-2">
+         <div id="probProgress" class="progress-fill" style="width: 0%"></div>
+        </div>
+        <div class="text-sm text-gray-700">
+         <span id="probDone">0</span> / <span id="probTotal">0</span> solved
+        </div>
+       </div>
+       <div class="brutal-card p-6">
+        <div class="flex items-center gap-3 mb-4">
+         <div class="w-10 h-10 bg-[#FFB4B4] brutal-border flex items-center justify-center"><i data-lucide="layers"></i>
+         </div>
+         <h3 class="font-serif font-bold text-xl">Flashcards</h3>
+        </div>
+        <div class="progress-track mb-2">
+         <div id="flashProgress" class="progress-fill" style="width: 0%"></div>
+        </div>
+        <div class="text-sm text-gray-700">
+         <span id="flashDone">0</span> / <span id="flashTotalP">0</span> reviewed
+        </div>
+       </div>
+       <div class="brutal-card p-6">
+        <div class="flex items-center gap-3 mb-4">
+         <div class="w-10 h-10 bg-[#B8F2B8] brutal-border flex items-center justify-center"><i data-lucide="hammer"></i>
+         </div>
+         <h3 class="font-serif font-bold text-xl">Projects</h3>
+        </div>
+        <div class="progress-track mb-2">
+         <div id="projProgress" class="progress-fill" style="width: 0%"></div>
+        </div>
+        <div class="text-sm text-gray-700">
+         <span id="projDone">0</span> / <span id="projTotal">0</span> started
+        </div>
+       </div>
+      </div><!-- Achievements -->
+      <h2 class="font-serif font-extrabold text-2xl mb-4">Milestones</h2>
+      <div id="achievementsGrid" class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6"></div><!-- Reset -->
+      <div class="brutal-card p-5 bg-[#FFB4B4]">
+       <div class="flex items-center justify-between flex-wrap gap-3">
+        <div>
+         <div class="font-bold">
+          Reset Progress
+         </div>
+         <div class="text-sm text-gray-700">
+          Clear all your saved progress. This cannot be undone.
+         </div>
+        </div><button onclick="confirmReset()" class="brutal-btn bg-white px-4 py-2 text-sm" id="resetBtn"> Reset All </button>
+       </div>
+       <div id="resetConfirm" class="hidden-section mt-3 pt-3 border-t-2 border-[#1A1A2E]">
+        <div class="text-sm mb-2 font-medium">
+         Are you sure? This will wipe all progress.
+        </div>
+        <div class="flex gap-2"><button onclick="doReset()" class="brutal-btn-sm bg-[#1A1A2E] text-white px-3 py-1.5 text-sm">Yes, reset</button> <button onclick="cancelReset()" class="brutal-btn-sm bg-white px-3 py-1.5 text-sm">Cancel</button>
+        </div>
+       </div>
+      </div>
+     </section>
+    </div>
+   </main><!-- ======= FOOTER ======= -->
+   <footer class="brutal-border border-l-0 border-r-0 border-b-0 mt-12 bg-[#1A1A2E] text-white">
+    <div class="max-w-7xl mx-auto px-4 md:px-8 py-8">
+     <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <div>
+       <div class="font-serif font-extrabold text-xl">
+        JavaScript Practice Hub
+       </div>
+       <div class="text-sm text-gray-400 mt-1">
+        Built for learners, by learners. Keep coding. 💛
+       </div>
+      </div>
+      <div class="font-mono text-xs text-gray-500">
+       console.log(<span class="text-[#FFD60A]">'happy coding'</span>);
+      </div>
+     </div>
+    </div>
+   </footer><!-- Toast notification -->
+   <div id="toast" class="fixed bottom-6 right-6 brutal-card bg-[#FFD60A] px-4 py-3 font-medium text-sm hidden z-50"></div>
+  </div>
+  <script>
+  // ===================== DATA =====================
+
+  const EXERCISES = {
+    'Variables & Conditions': [
+      {
+        id: 'ex-v1',
+        title: 'Declare and swap',
+        description: 'Create two variables `a = 5` and `b = 10`. Swap their values without using a third variable.',
+        example: 'Input: a=5, b=10\nOutput: a=10, b=5',
+        solution: `let a = 5;\nlet b = 10;\n\n[a, b] = [b, a];\n// or: a = a + b; b = a - b; a = a - b;\n\nconsole.log(a, b); // 10 5`
+      },
+      {
+        id: 'ex-v2',
+        title: 'Even or Odd',
+        description: 'Write code that takes a number and prints "Even" if it\'s even, "Odd" otherwise.',
+        example: 'Input: 7\nOutput: "Odd"',
+        solution: `const num = 7;\nconst result = num % 2 === 0 ? "Even" : "Odd";\nconsole.log(result);`
+      },
+      {
+        id: 'ex-v3',
+        title: 'Grade calculator',
+        description: 'Given a score 0-100, print: A (90+), B (80-89), C (70-79), D (60-69), F (<60).',
+        example: 'Input: 85\nOutput: "B"',
+        solution: `const score = 85;\nlet grade;\nif (score >= 90) grade = "A";\nelse if (score >= 80) grade = "B";\nelse if (score >= 70) grade = "C";\nelse if (score >= 60) grade = "D";\nelse grade = "F";\nconsole.log(grade);`
+      }
+    ],
+    'Loops': [
+      {
+        id: 'ex-l1',
+        title: 'Count to 10',
+        description: 'Use a for loop to print numbers 1 through 10.',
+        example: 'Output: 1, 2, 3, ..., 10',
+        solution: `for (let i = 1; i <= 10; i++) {\n  console.log(i);\n}`
+      },
+      {
+        id: 'ex-l2',
+        title: 'Sum of 1 to N',
+        description: 'Given a number N, calculate the sum of all numbers from 1 to N using a loop.',
+        example: 'Input: 5\nOutput: 15 (1+2+3+4+5)',
+        solution: `const N = 5;\nlet sum = 0;\nfor (let i = 1; i <= N; i++) {\n  sum += i;\n}\nconsole.log(sum); // 15`
+      },
+      {
+        id: 'ex-l3',
+        title: 'Multiplication table',
+        description: 'Print the multiplication table for a number (e.g., 5 × 1 = 5, 5 × 2 = 10, ...).',
+        example: 'Input: 5\nOutput: 5 x 1 = 5 ... 5 x 10 = 50',
+        solution: `const n = 5;\nfor (let i = 1; i <= 10; i++) {\n  console.log(\`\${n} x \${i} = \${n * i}\`);\n}`
+      },
+      {
+        id: 'ex-l4',
+        title: 'While countdown',
+        description: 'Use a while loop to countdown from 5 to 0 and print "Liftoff!" at the end.',
+        example: 'Output: 5, 4, 3, 2, 1, 0, "Liftoff!"',
+        solution: `let i = 5;\nwhile (i >= 0) {\n  console.log(i);\n  i--;\n}\nconsole.log("Liftoff!");`
+      }
+    ],
+    'Arrays': [
+      {
+        id: 'ex-a1',
+        title: 'Array basics',
+        description: 'Create an array of 5 fruits, print the first and last element.',
+        example: 'Output: "apple", "grape"',
+        solution: `const fruits = ["apple", "banana", "cherry", "date", "grape"];\nconsole.log(fruits[0]);\nconsole.log(fruits[fruits.length - 1]);`
+      },
+      {
+        id: 'ex-a2',
+        title: 'Filter even numbers',
+        description: 'Given an array of numbers, return a new array with only the even ones.',
+        example: 'Input: [1,2,3,4,5,6]\nOutput: [2,4,6]',
+        solution: `const nums = [1, 2, 3, 4, 5, 6];\nconst evens = nums.filter(n => n % 2 === 0);\nconsole.log(evens); // [2, 4, 6]`
+      },
+      {
+        id: 'ex-a3',
+        title: 'Double the values',
+        description: 'Use `map` to create a new array where each number is doubled.',
+        example: 'Input: [1,2,3]\nOutput: [2,4,6]',
+        solution: `const nums = [1, 2, 3];\nconst doubled = nums.map(n => n * 2);\nconsole.log(doubled); // [2, 4, 6]`
+      },
+      {
+        id: 'ex-a4',
+        title: 'Find an item',
+        description: 'Find the first number greater than 10 in an array.',
+        example: 'Input: [3, 7, 12, 5, 18]\nOutput: 12',
+        solution: `const nums = [3, 7, 12, 5, 18];\nconst found = nums.find(n => n > 10);\nconsole.log(found); // 12`
+      }
+    ],
+    'Functions': [
+      {
+        id: 'ex-f1',
+        title: 'Greet function',
+        description: 'Write a function `greet(name)` that returns "Hello, [name]!".',
+        example: 'greet("Ada") → "Hello, Ada!"',
+        solution: `function greet(name) {\n  return \`Hello, \${name}!\`;\n}\n\nconsole.log(greet("Ada"));`
+      },
+      {
+        id: 'ex-f2',
+        title: 'Arrow function add',
+        description: 'Write an arrow function `add` that takes two numbers and returns their sum.',
+        example: 'add(3, 4) → 7',
+        solution: `const add = (a, b) => a + b;\n\nconsole.log(add(3, 4)); // 7`
+      },
+      {
+        id: 'ex-f3',
+        title: 'Default parameters',
+        description: 'Write a function that greets, defaulting to "Friend" if no name given.',
+        example: 'greet() → "Hello, Friend!"',
+        solution: `function greet(name = "Friend") {\n  return \`Hello, \${name}!\`;\n}\n\nconsole.log(greet());      // "Hello, Friend!"\nconsole.log(greet("Ada")); // "Hello, Ada!"`
+      },
+      {
+        id: 'ex-f4',
+        title: 'Max of two',
+        description: 'Write a function that returns the larger of two numbers.',
+        example: 'max(4, 9) → 9',
+        solution: `const max = (a, b) => (a > b ? a : b);\n// or: const max = (a, b) => Math.max(a, b);\n\nconsole.log(max(4, 9)); // 9`
+      }
+    ],
+    'Objects': [
+      {
+        id: 'ex-o1',
+        title: 'Create a person',
+        description: 'Create an object with name, age, and city. Print each property.',
+        example: 'Output: "Ada", 28, "London"',
+        solution: `const person = {\n  name: "Ada",\n  age: 28,\n  city: "London"\n};\n\nconsole.log(person.name);\nconsole.log(person.age);\nconsole.log(person.city);`
+      },
+      {
+        id: 'ex-o2',
+        title: 'Object method',
+        description: 'Add a method `introduce()` to a person object that returns a greeting.',
+        example: 'p.introduce() → "Hi, I am Ada"',
+        solution: `const person = {\n  name: "Ada",\n  introduce() {\n    return \`Hi, I am \${this.name}\`;\n  }\n};\n\nconsole.log(person.introduce());`
+      },
+      {
+        id: 'ex-o3',
+        title: 'Loop object keys',
+        description: 'Use `Object.keys` to loop and print all key-value pairs.',
+        example: 'name: Ada, age: 28',
+        solution: `const person = { name: "Ada", age: 28, city: "London" };\n\nObject.keys(person).forEach(key => {\n  console.log(\`\${key}: \${person[key]}\`);\n});`
+      }
+    ]
+  };
+
+  const PROBLEMS = [
+    {
+      id: 'p-fb', title: 'FizzBuzz', difficulty: 'easy',
+      statement: 'Print numbers 1–100. For multiples of 3 print "Fizz", of 5 print "Buzz", of both print "FizzBuzz".',
+      example: '1, 2, Fizz, 4, Buzz, Fizz, 7, ...',
+      solution: `for (let i = 1; i <= 100; i++) {\n  if (i % 15 === 0) console.log("FizzBuzz");\n  else if (i % 3 === 0) console.log("Fizz");\n  else if (i % 5 === 0) console.log("Buzz");\n  else console.log(i);\n}`
+    },
+    {
+      id: 'p-pal', title: 'Palindrome Checker', difficulty: 'easy',
+      statement: 'Write a function that returns true if a string reads the same forwards and backwards.',
+      example: 'isPalindrome("racecar") → true',
+      solution: `function isPalindrome(str) {\n  const clean = str.toLowerCase().replace(/[^a-z0-9]/g, "");\n  return clean === clean.split("").reverse().join("");\n}\n\nconsole.log(isPalindrome("racecar")); // true\nconsole.log(isPalindrome("hello"));   // false`
+    },
+    {
+      id: 'p-rev', title: 'Reverse a String', difficulty: 'easy',
+      statement: 'Write a function that reverses a string.',
+      example: 'reverse("hello") → "olleh"',
+      solution: `function reverse(str) {\n  return str.split("").reverse().join("");\n}\n\n// Or manually:\nfunction reverseManual(str) {\n  let result = "";\n  for (let i = str.length - 1; i >= 0; i--) {\n    result += str[i];\n  }\n  return result;\n}`
+    },
+    {
+      id: 'p-max', title: 'Largest in Array', difficulty: 'easy',
+      statement: 'Find the largest number in an array without using Math.max directly.',
+      example: 'largest([3,7,2,9,4]) → 9',
+      solution: `function largest(arr) {\n  let max = arr[0];\n  for (let i = 1; i < arr.length; i++) {\n    if (arr[i] > max) max = arr[i];\n  }\n  return max;\n}\n\nconsole.log(largest([3, 7, 2, 9, 4])); // 9`
+    },
+    {
+      id: 'p-sum', title: 'Sum of Array', difficulty: 'easy',
+      statement: 'Calculate the sum of all numbers in an array.',
+      example: 'sum([1,2,3,4]) → 10',
+      solution: `function sum(arr) {\n  return arr.reduce((total, n) => total + n, 0);\n}\n\n// Or with loop:\nfunction sumLoop(arr) {\n  let total = 0;\n  for (const n of arr) total += n;\n  return total;\n}`
+    },
+    {
+      id: 'p-count', title: 'Count Vowels', difficulty: 'easy',
+      statement: 'Count the number of vowels in a string.',
+      example: 'countVowels("hello") → 2',
+      solution: `function countVowels(str) {\n  const matches = str.toLowerCase().match(/[aeiou]/g);\n  return matches ? matches.length : 0;\n}\n\nconsole.log(countVowels("hello")); // 2`
+    },
+    {
+      id: 'p-fact', title: 'Factorial', difficulty: 'medium',
+      statement: 'Calculate the factorial of a number (n!). Example: 5! = 5×4×3×2×1.',
+      example: 'factorial(5) → 120',
+      solution: `function factorial(n) {\n  if (n <= 1) return 1;\n  return n * factorial(n - 1);\n}\n\n// Iterative version:\nfunction factorialIter(n) {\n  let result = 1;\n  for (let i = 2; i <= n; i++) result *= i;\n  return result;\n}`
+    },
+    {
+      id: 'p-fib', title: 'Fibonacci Sequence', difficulty: 'medium',
+      statement: 'Return the first N numbers of the Fibonacci sequence.',
+      example: 'fib(6) → [0,1,1,2,3,5]',
+      solution: `function fib(n) {\n  const result = [0, 1];\n  for (let i = 2; i < n; i++) {\n    result.push(result[i - 1] + result[i - 2]);\n  }\n  return result.slice(0, n);\n}\n\nconsole.log(fib(6)); // [0,1,1,2,3,5]`
+    },
+    {
+      id: 'p-anagram', title: 'Anagram Check', difficulty: 'medium',
+      statement: 'Check if two strings are anagrams (same letters rearranged).',
+      example: 'isAnagram("listen","silent") → true',
+      solution: `function isAnagram(a, b) {\n  const normalize = s => s.toLowerCase().replace(/\\s/g, "").split("").sort().join("");\n  return normalize(a) === normalize(b);\n}\n\nconsole.log(isAnagram("listen", "silent")); // true`
+    },
+    {
+      id: 'p-unique', title: 'Remove Duplicates', difficulty: 'medium',
+      statement: 'Remove duplicate values from an array.',
+      example: 'unique([1,2,2,3,1]) → [1,2,3]',
+      solution: `function unique(arr) {\n  return [...new Set(arr)];\n}\n\n// Or manually:\nfunction uniqueManual(arr) {\n  const result = [];\n  for (const item of arr) {\n    if (!result.includes(item)) result.push(item);\n  }\n  return result;\n}`
+    },
+    {
+      id: 'p-prime', title: 'Prime Number Check', difficulty: 'medium',
+      statement: 'Return true if a number is prime.',
+      example: 'isPrime(7) → true',
+      solution: `function isPrime(n) {\n  if (n < 2) return false;\n  for (let i = 2; i <= Math.sqrt(n); i++) {\n    if (n % i === 0) return false;\n  }\n  return true;\n}\n\nconsole.log(isPrime(7));  // true\nconsole.log(isPrime(12)); // false`
+    },
+    {
+      id: 'p-flatten', title: 'Flatten Array', difficulty: 'hard',
+      statement: 'Flatten a nested array one level deep without using .flat().',
+      example: '[[1,2],[3,4]] → [1,2,3,4]',
+      solution: `function flatten(arr) {\n  const result = [];\n  for (const item of arr) {\n    if (Array.isArray(item)) {\n      result.push(...item);\n    } else {\n      result.push(item);\n    }\n  }\n  return result;\n}`
+    },
+    {
+      id: 'p-freq', title: 'Character Frequency', difficulty: 'medium',
+      statement: 'Count how often each character appears in a string.',
+      example: 'freq("hello") → {h:1, e:1, l:2, o:1}',
+      solution: `function freq(str) {\n  const map = {};\n  for (const ch of str) {\n    map[ch] = (map[ch] || 0) + 1;\n  }\n  return map;\n}\n\nconsole.log(freq("hello"));`
+    },
+    {
+      id: 'p-debounce', title: 'Simple Debounce', difficulty: 'hard',
+      statement: 'Write a debounce function that delays calling a function until after `wait` ms.',
+      example: 'Used for search input, resize, etc.',
+      solution: `function debounce(fn, wait) {\n  let timeoutId;\n  return function(...args) {\n    clearTimeout(timeoutId);\n    timeoutId = setTimeout(() => fn.apply(this, args), wait);\n  };\n}\n\nconst logHi = debounce(() => console.log("Hi"), 300);`
+    },
+    {
+      id: 'p-deepcount', title: 'Longest Word', difficulty: 'easy',
+      statement: 'Return the longest word in a sentence.',
+      example: '"The quick brown fox" → "quick"',
+      solution: `function longestWord(sentence) {\n  const words = sentence.split(" ");\n  return words.reduce((longest, word) =>\n    word.length > longest.length ? word : longest, "");\n}\n\nconsole.log(longestWord("The quick brown fox")); // "quick"`
+    }
+  ];
+
+  const PROJECTS = [
+    {
+      id: 'proj-todo',
+      title: 'To-Do List App',
+      emoji: '📝',
+      description: 'Classic task manager with add, delete, and checkbox toggle.',
+      features: ['Add new tasks', 'Mark as done', 'Delete tasks', 'Save to localStorage'],
+      steps: [
+        'Create index.html with an input, add button, and empty <ul id="list">.',
+        'In style.css, add basic spacing and a strikethrough class for completed tasks.',
+        'In script.js, grab DOM elements with getElementById.',
+        'Write an addTask() function that creates a new <li> and appends it.',
+        'Add click listener on each li to toggle "completed" class.',
+        'Add a delete button inside each li with its own click listener.',
+        'Save tasks in localStorage on every change, and load them on page start.'
+      ],
+      starter: `<!-- index.html -->\n<input id="taskInput" placeholder="New task...">\n<button id="addBtn">Add</button>\n<ul id="list"></ul>\n\n// script.js\nconst input = document.getElementById("taskInput");\nconst list = document.getElementById("list");\n\ndocument.getElementById("addBtn").addEventListener("click", () => {\n  const li = document.createElement("li");\n  li.textContent = input.value;\n  list.appendChild(li);\n  input.value = "";\n});`
+    },
+    {
+      id: 'proj-calc',
+      title: 'Calculator',
+      emoji: '🧮',
+      description: 'Simple calculator with + − × ÷ operations.',
+      features: ['Number buttons 0-9', 'Operations +, -, ×, ÷', 'Equals & clear', 'Display screen'],
+      steps: [
+        'Build a grid layout with CSS Grid for the buttons.',
+        'Create a <div id="screen"> at the top to show current input.',
+        'Give each button a data-value attribute (the number or operator).',
+        'Add a single click listener on the calculator that reads data-value.',
+        'Keep a currentInput string variable; append to it on number clicks.',
+        'When = is clicked, use eval() or your own parse to compute (for learning, eval is fine).',
+        'Clear button should reset the input and screen.'
+      ],
+      starter: `const screen = document.getElementById("screen");\nlet current = "";\n\ndocument.querySelectorAll("button").forEach(btn => {\n  btn.addEventListener("click", () => {\n    const val = btn.dataset.value;\n    if (val === "=") {\n      current = String(eval(current));\n    } else if (val === "C") {\n      current = "";\n    } else {\n      current += val;\n    }\n    screen.textContent = current || "0";\n  });\n});`
+    },
+    {
+      id: 'proj-quiz',
+      title: 'Quiz App',
+      emoji: '❓',
+      description: 'Multiple choice quiz that tracks your score.',
+      features: ['Questions array', 'Multiple choice buttons', 'Score tracking', 'Final results screen'],
+      steps: [
+        'Create an array of question objects: { question, options, answer }.',
+        'Render the current question and four option buttons.',
+        'On click, check if the chosen option matches the answer, increment score.',
+        'Advance to the next question after each answer.',
+        'When the list ends, hide the quiz and show a results screen.',
+        'Add a "Play Again" button that resets score and index.'
+      ],
+      starter: `const questions = [\n  { q: "What does JS stand for?", options: ["JavaScript","JustScript","JumpScript","Jest"], a: 0 },\n  { q: "typeof null is?", options: ["null","object","undefined","number"], a: 1 }\n];\n\nlet current = 0;\nlet score = 0;\n\nfunction render() {\n  const q = questions[current];\n  // ... show question and options\n}`
+    },
+    {
+      id: 'proj-quote',
+      title: 'Random Quote Generator',
+      emoji: '💬',
+      description: 'Display inspirational quotes with a refresh button.',
+      features: ['Quotes array', 'Random selection', 'New quote button', 'Copy to clipboard'],
+      steps: [
+        'Create an array of quote objects { text, author }.',
+        'Write getRandom() that picks a random index and returns that quote.',
+        'Display the quote text and author in the DOM.',
+        'Add a "New Quote" button wired to render a fresh pick.',
+        'Add a "Copy" button that uses navigator.clipboard.writeText().',
+        'Style it with a nice card layout and a subtle transition.'
+      ],
+      starter: `const quotes = [\n  { text: "The best way to predict the future is to invent it.", author: "Alan Kay" },\n  { text: "Stay hungry, stay foolish.", author: "Steve Jobs" }\n];\n\nfunction newQuote() {\n  const q = quotes[Math.floor(Math.random() * quotes.length)];\n  document.getElementById("text").textContent = q.text;\n  document.getElementById("author").textContent = "— " + q.author;\n}\n\ndocument.getElementById("newBtn").addEventListener("click", newQuote);\nnewQuote();`
+    }
+  ];
+
+  const FLASHCARDS = [
+    { front: 'What is a closure?', back: 'A function that remembers variables from its outer (enclosing) scope, even after that outer function has returned.' },
+    { front: 'let vs var vs const?', back: 'var = function-scoped, can be re-declared. let = block-scoped, reassignable. const = block-scoped, cannot be reassigned.' },
+    { front: 'What is hoisting?', back: 'JS moves variable and function declarations to the top of their scope before execution. var is hoisted (undefined); let/const are in a "temporal dead zone".' },
+    { front: 'What does === do?', back: 'Strict equality — compares both value AND type without coercion. 1 === "1" is false.' },
+    { front: 'What is an array method?', back: 'A built-in function available on arrays, like map, filter, reduce, forEach, find, push, pop.' },
+    { front: 'Explain map() vs forEach()', back: 'map returns a new array with transformed values. forEach just iterates — returns undefined.' },
+    { front: 'What is the DOM?', back: 'Document Object Model — a tree-like representation of an HTML page that JS can read and modify.' },
+    { front: 'What is an event listener?', back: 'A function attached to an element that runs when a specific event (click, input, etc.) happens.' },
+    { front: 'What does this refer to?', back: '"this" points to the object that is executing the current function. Its value depends on how the function is called.' },
+    { front: 'Arrow function vs regular function?', back: 'Arrow functions are shorter, have no own "this" (inherit from parent scope), and cannot be used as constructors.' },
+    { front: 'What is JSON?', back: 'JavaScript Object Notation — a text format for data exchange. JSON.stringify converts to text, JSON.parse converts back to object.' },
+    { front: 'What is a Promise?', back: 'An object representing a future value of an async operation. States: pending, fulfilled, rejected.' },
+    { front: 'async / await explained', back: 'Syntactic sugar for Promises. "async" marks a function as returning a Promise; "await" pauses until the Promise resolves.' },
+    { front: 'What is localStorage?', back: 'A browser API that stores key-value string data persistently, even after the page is closed.' },
+    { front: 'What does spread (...) do?', back: 'Expands an iterable. Used to copy/merge arrays or objects: [...arr1, ...arr2] or {...obj1, ...obj2}.' },
+    { front: 'What is destructuring?', back: 'A syntax to unpack values from arrays or properties from objects: const {name} = user; const [a, b] = arr;' },
+    { front: 'null vs undefined?', back: 'undefined = variable declared but not assigned. null = intentional "no value" assigned by a developer.' },
+    { front: 'What is truthy/falsy?', back: 'Falsy values: false, 0, "", null, undefined, NaN. Everything else is truthy.' },
+    { front: 'What is event bubbling?', back: 'When an event fires on a nested element, it also fires on each ancestor up the DOM tree.' },
+    { front: 'What does addEventListener do?', back: 'Attaches an event handler to an element. Multiple handlers can be attached for the same event, unlike onclick.' },
+    { front: 'What is a callback?', back: 'A function passed as an argument to another function to be executed later (often after async work).' },
+    { front: 'What is template literal?', back: 'A string using backticks that supports embedded expressions: `Hello, ${name}!` and multi-line strings.' }
+  ];
+
+  const RANDOM_QUESTIONS = [
+    { category: 'basics', difficulty: 'Easy', q: 'What is the difference between `==` and `===`?', a: '== compares after type coercion. === compares value AND type with no coercion. Always prefer === in modern JS.' },
+    { category: 'basics', difficulty: 'Easy', q: 'What will `typeof null` return?', a: '"object" — this is a famous JavaScript bug that was kept for backwards compatibility.' },
+    { category: 'basics', difficulty: 'Easy', q: 'How do you create a variable that cannot be reassigned?', a: 'Use `const`. Example: `const PI = 3.14;`. Note: for objects/arrays, const prevents reassignment, not mutation.' },
+    { category: 'basics', difficulty: 'Medium', q: 'Explain hoisting with an example.', a: 'Declarations are moved to the top of their scope. `console.log(x); var x = 5;` prints undefined (not an error) because `var x` is hoisted.' },
+    { category: 'basics', difficulty: 'Easy', q: 'What are the 7 primitive types in JS?', a: 'string, number, boolean, null, undefined, symbol, bigint.' },
+
+    { category: 'arrays', difficulty: 'Easy', q: 'How do you add an item to the end of an array?', a: 'Use `arr.push(item)`. It mutates the original array and returns the new length.' },
+    { category: 'arrays', difficulty: 'Easy', q: 'How do you remove the last item from an array?', a: 'Use `arr.pop()`. It mutates the array and returns the removed item.' },
+    { category: 'arrays', difficulty: 'Medium', q: 'What does `arr.reduce()` do?', a: 'It reduces an array to a single value by applying a function that carries an accumulator. Example: `[1,2,3].reduce((sum, n) => sum + n, 0)` → 6.' },
+    { category: 'arrays', difficulty: 'Medium', q: 'Difference between slice() and splice()?', a: 'slice(start, end) returns a shallow copy — does NOT mutate. splice(start, count, ...items) removes/inserts in place — DOES mutate.' },
+    { category: 'arrays', difficulty: 'Easy', q: 'How do you find the length of an array?', a: 'Use the `.length` property: `arr.length`.' },
+    { category: 'arrays', difficulty: 'Medium', q: 'How do you remove duplicates from an array in one line?', a: 'Use Set: `[...new Set(arr)]`. Works for primitive values.' },
+
+    { category: 'functions', difficulty: 'Easy', q: 'What is an arrow function?', a: 'A shorter syntax for functions: `const add = (a, b) => a + b;`. They don\'t have their own `this` or `arguments`.' },
+    { category: 'functions', difficulty: 'Medium', q: 'What is a higher-order function?', a: 'A function that takes another function as an argument or returns one. Examples: map, filter, setTimeout.' },
+    { category: 'functions', difficulty: 'Hard', q: 'Explain closures with an example.', a: 'A closure is when a function remembers variables from its outer scope. `function outer(){ let x=1; return () => x++; }` — the inner function keeps access to x.' },
+    { category: 'functions', difficulty: 'Easy', q: 'What does `return` do in a function?', a: 'It exits the function and sends back a value to the caller. Without it, a function returns `undefined`.' },
+    { category: 'functions', difficulty: 'Medium', q: 'What are default parameters?', a: 'Values assigned to parameters if no argument is passed. Example: `function greet(name = "Friend") {...}`.' },
+
+    { category: 'logic', difficulty: 'Easy', q: 'How do you check if a number is even?', a: 'Use the modulo operator: `n % 2 === 0`. If remainder is 0, it\'s even.' },
+    { category: 'logic', difficulty: 'Medium', q: 'Write a ternary to return "Adult" if age >= 18, else "Minor".', a: '`const label = age >= 18 ? "Adult" : "Minor";`' },
+    { category: 'logic', difficulty: 'Medium', q: 'How do you swap two variables without a third one?', a: 'Use array destructuring: `[a, b] = [b, a];` — clean and modern.' },
+    { category: 'logic', difficulty: 'Hard', q: 'How would you check if a string is a palindrome?', a: '`str === str.split("").reverse().join("")`. For case-insensitive, lowercase first.' },
+    { category: 'logic', difficulty: 'Easy', q: 'What are falsy values in JS?', a: 'false, 0, "" (empty string), null, undefined, NaN. Everything else is truthy.' },
+
+    { category: 'dom', difficulty: 'Easy', q: 'How do you select an element by ID?', a: '`document.getElementById("myId")` or the newer `document.querySelector("#myId")`.' },
+    { category: 'dom', difficulty: 'Easy', q: 'How do you change the text of an element?', a: 'Set `.textContent` or `.innerText`. Example: `el.textContent = "Hello";`.' },
+    { category: 'dom', difficulty: 'Medium', q: 'How do you add a click event listener?', a: '`element.addEventListener("click", () => { /* code */ });`' },
+    { category: 'dom', difficulty: 'Medium', q: 'How do you create a new HTML element in JS?', a: '`const div = document.createElement("div");` then append with `parent.appendChild(div)`.' },
+    { category: 'dom', difficulty: 'Easy', q: 'How do you add a CSS class to an element?', a: '`el.classList.add("className")`. You can also `.remove()`, `.toggle()`, `.contains()`.' },
+    { category: 'dom', difficulty: 'Hard', q: 'What is event delegation?', a: 'Attaching a single listener on a parent to handle events for many children — by checking event.target. Great for performance.' }
+  ];
+
+  // ===================== STATE =====================
+
+  const STORAGE_KEY = 'js-practice-hub-v1';
+
+  const defaultState = {
+    completedExercises: {},
+    solvedProblems: {},
+    reviewedFlashcards: {},
+    startedProjects: {},
+    cardRatings: {}, // id -> 'easy'|'hard'
+  };
+
+  let state = loadState();
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return { ...defaultState };
+      return { ...defaultState, ...JSON.parse(raw) };
+    } catch (e) {
+      return { ...defaultState };
+    }
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) { /* quota or disabled */ }
+  }
+
+  // ===================== NAVIGATION =====================
+
+  function navigateTo(pageId) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    const target = document.getElementById('page-' + pageId);
+    if (target) target.classList.add('active');
+
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.page === pageId);
+    });
+
+    // Refresh icons for newly visible content
+    setTimeout(() => lucide.createIcons(), 10);
+
+    // Page-specific renders
+    if (pageId === 'progress') renderProgress();
+    if (pageId === 'flashcards') renderFlashcard();
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function toggleMobileNav() {
+    document.getElementById('mobileNav').classList.toggle('hidden');
+  }
+  document.getElementById('mobileNavToggle').addEventListener('click', toggleMobileNav);
+
+  // ===================== TOAST =====================
+
+  let toastTimer;
+  function showToast(msg) {
+    const toast = document.getElementById('toast');
+    toast.textContent = msg;
+    toast.classList.remove('hidden');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.add('hidden'), 2200);
+  }
+
+  // ===================== EXERCISES RENDER =====================
+
+  let currentExerciseTopic = 'Variables & Conditions';
+
+  function renderExerciseTabs() {
+    const tabsContainer = document.getElementById('exerciseTabs');
+    tabsContainer.innerHTML = '';
+    Object.keys(EXERCISES).forEach(topic => {
+      const btn = document.createElement('button');
+      btn.className = 'brutal-btn-sm px-4 py-2 text-sm ' +
+        (topic === currentExerciseTopic ? 'bg-[#1A1A2E] text-white' : 'bg-white');
+      btn.textContent = topic;
+      btn.addEventListener('click', () => {
+        currentExerciseTopic = topic;
+        renderExerciseTabs();
+        renderExerciseList();
+      });
+      tabsContainer.appendChild(btn);
+    });
+  }
+
+  function renderExerciseList() {
+    const list = document.getElementById('exerciseList');
+    list.innerHTML = '';
+    const items = EXERCISES[currentExerciseTopic] || [];
+
+    items.forEach(ex => {
+      const isDone = !!state.completedExercises[ex.id];
+      const card = document.createElement('div');
+      card.className = 'brutal-card p-5 md:p-6';
+      card.innerHTML = `
+        <div class="flex items-start justify-between gap-4 mb-3">
+          <div class="flex-1">
+            <h3 class="font-serif font-bold text-xl md:text-2xl">${ex.title}</h3>
+            <p class="text-gray-700 mt-1">${ex.description}</p>
+          </div>
+          <button class="toggle-done brutal-btn-sm ${isDone ? 'bg-[#B8F2B8]' : 'bg-white'} px-3 py-2 text-xs whitespace-nowrap" data-id="${ex.id}">
+            ${isDone ? '✓ Done' : 'Mark Done'}
+          </button>
+        </div>
+        <div class="mb-4">
+          <div class="text-xs font-bold uppercase tracking-wider text-gray-500 mb-1">Example</div>
+          <pre class="font-mono text-sm bg-[#F7F2E4] brutal-border p-3 whitespace-pre-wrap">${escapeHtml(ex.example)}</pre>
+        </div>
+        <div class="mb-4">
+          <div class="text-xs font-bold uppercase tracking-wider text-gray-500 mb-1">Try It</div>
+          <textarea class="try-textarea" rows="5" placeholder="// Write your solution here..."></textarea>
+        </div>
+        <div class="flex gap-2">
+          <button class="show-sol brutal-btn-sm bg-[#FFD60A] px-4 py-2 text-sm">Show Solution</button>
+        </div>
+        <div class="solution-wrapper hidden-section mt-4">
+          <div class="text-xs font-bold uppercase tracking-wider text-gray-500 mb-1">Solution</div>
+          <pre class="solution-box">${escapeHtml(ex.solution)}</pre>
+        </div>
+      `;
+
+      card.querySelector('.toggle-done').addEventListener('click', () => {
+        if (state.completedExercises[ex.id]) {
+          delete state.completedExercises[ex.id];
+          showToast('Unmarked');
+        } else {
+          state.completedExercises[ex.id] = true;
+          showToast('Nice work! 🎉');
+        }
+        saveState();
+        renderExerciseList();
+      });
+
+      card.querySelector('.show-sol').addEventListener('click', (e) => {
+        const wrap = card.querySelector('.solution-wrapper');
+        const btn = e.currentTarget;
+        if (wrap.classList.contains('hidden-section')) {
+          wrap.classList.remove('hidden-section');
+          btn.textContent = 'Hide Solution';
+        } else {
+          wrap.classList.add('hidden-section');
+          btn.textContent = 'Show Solution';
+        }
+      });
+
+      list.appendChild(card);
+    });
+  }
+
+  // ===================== PROBLEMS RENDER =====================
+
+  let currentDiffFilter = 'all';
+
+  function renderProblems() {
+    const list = document.getElementById('problemList');
+    list.innerHTML = '';
+    const filtered = currentDiffFilter === 'all'
+      ? PROBLEMS
+      : PROBLEMS.filter(p => p.difficulty === currentDiffFilter);
+
+    filtered.forEach(p => {
+      const isDone = !!state.solvedProblems[p.id];
+      const card = document.createElement('div');
+      card.className = 'brutal-card p-5 md:p-6';
+      card.innerHTML = `
+        <div class="flex items-center gap-2 mb-3">
+          <span class="pill pill-${p.difficulty}">${p.difficulty}</span>
+          ${isDone ? '<span class="pill bg-[#B8F2B8]">✓ Solved</span>' : ''}
+        </div>
+        <h3 class="font-serif font-bold text-xl mb-2">${p.title}</h3>
+        <p class="text-gray-700 mb-3 text-sm">${p.statement}</p>
+        <div class="mb-3">
+          <div class="text-xs font-bold uppercase tracking-wider text-gray-500 mb-1">Example</div>
+          <code class="font-mono text-sm bg-[#F7F2E4] brutal-border px-2 py-1 inline-block">${escapeHtml(p.example)}</code>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button class="toggle-solve brutal-btn-sm ${isDone ? 'bg-[#B8F2B8]' : 'bg-white'} px-3 py-2 text-xs">
+            ${isDone ? 'Solved ✓' : 'Mark Solved'}
+          </button>
+          <button class="show-sol brutal-btn-sm bg-[#FFD60A] px-3 py-2 text-xs">Show Solution</button>
+        </div>
+        <div class="solution-wrapper hidden-section mt-3">
+          <pre class="solution-box">${escapeHtml(p.solution)}</pre>
+        </div>
+      `;
+
+      card.querySelector('.toggle-solve').addEventListener('click', () => {
+        if (state.solvedProblems[p.id]) {
+          delete state.solvedProblems[p.id];
+        } else {
+          state.solvedProblems[p.id] = true;
+          showToast('Challenge conquered! 🏆');
+        }
+        saveState();
+        renderProblems();
+      });
+
+      card.querySelector('.show-sol').addEventListener('click', (e) => {
+        const wrap = card.querySelector('.solution-wrapper');
+        const btn = e.currentTarget;
+        if (wrap.classList.contains('hidden-section')) {
+          wrap.classList.remove('hidden-section');
+          btn.textContent = 'Hide Solution';
+        } else {
+          wrap.classList.add('hidden-section');
+          btn.textContent = 'Show Solution';
+        }
+      });
+
+      list.appendChild(card);
+    });
+  }
+
+  document.querySelectorAll('.diff-filter').forEach(btn => {
+    btn.addEventListener('click', () => {
+      currentDiffFilter = btn.dataset.diff;
+      document.querySelectorAll('.diff-filter').forEach(b => {
+        b.classList.remove('active-filter', 'bg-[#FFD60A]');
+        b.classList.add('bg-white');
+      });
+      btn.classList.add('active-filter', 'bg-[#FFD60A]');
+      btn.classList.remove('bg-white');
+      renderProblems();
+    });
+  });
+
+  // ===================== PROJECTS RENDER =====================
+
+  function renderProjects() {
+    const list = document.getElementById('projectList');
+    list.innerHTML = '';
+    PROJECTS.forEach((proj, idx) => {
+      const isStarted = !!state.startedProjects[proj.id];
+      const bgColors = ['bg-[#FFD60A]', 'bg-[#FFB4B4]', 'bg-[#B8F2B8]', 'bg-[#A78BFA]'];
+      const bg = bgColors[idx % bgColors.length];
+
+      const card = document.createElement('div');
+      card.className = 'brutal-card p-0 overflow-hidden';
+      card.innerHTML = `
+        <div class="${bg} p-5 md:p-6 brutal-border border-t-0 border-l-0 border-r-0 flex items-center justify-between gap-4 flex-wrap">
+          <div class="flex items-center gap-4">
+            <div class="text-5xl">${proj.emoji}</div>
+            <div>
+              <h3 class="font-serif font-extrabold text-2xl md:text-3xl">${proj.title}</h3>
+              <p class="text-gray-800 mt-1">${proj.description}</p>
+            </div>
+          </div>
+          <button class="toggle-start brutal-btn-sm bg-white px-4 py-2 text-sm whitespace-nowrap">
+            ${isStarted ? '✓ Started' : 'Start Project'}
+          </button>
+        </div>
+        <div class="p-5 md:p-6 grid md:grid-cols-3 gap-6">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-gray-500 mb-3">Features</div>
+            <ul class="space-y-1.5 text-sm">
+              ${proj.features.map(f => `<li class="flex items-start gap-2"><span class="text-[#10B981] font-bold">✓</span><span>${f}</span></li>`).join('')}
+            </ul>
+          </div>
+          <div class="md:col-span-2">
+            <div class="text-xs font-bold uppercase tracking-wider text-gray-500 mb-3">Step-by-step</div>
+            <ol class="space-y-2 text-sm">
+              ${proj.steps.map((s, i) => `
+                <li class="flex gap-3">
+                  <span class="flex-shrink-0 w-6 h-6 brutal-border bg-[#FFD60A] flex items-center justify-center font-mono font-bold text-xs">${i + 1}</span>
+                  <span class="pt-0.5">${s}</span>
+                </li>
+              `).join('')}
+            </ol>
+            <details class="mt-4">
+              <summary class="brutal-btn-sm bg-[#1A1A2E] text-white inline-block px-4 py-2 text-sm">▸ Starter Code</summary>
+              <pre class="solution-box mt-3">${escapeHtml(proj.starter)}</pre>
+            </details>
+          </div>
+        </div>
+      `;
+
+      card.querySelector('.toggle-start').addEventListener('click', () => {
+        if (state.startedProjects[proj.id]) {
+          delete state.startedProjects[proj.id];
+        } else {
+          state.startedProjects[proj.id] = true;
+          showToast('Project started! Good luck 🚀');
+        }
+        saveState();
+        renderProjects();
+      });
+
+      list.appendChild(card);
+    });
+  }
+
+  // ===================== FLASHCARDS =====================
+
+  let deck = [...FLASHCARDS];
+  let cardIndex = 0;
+  let isFlipped = false;
+
+  function renderFlashcard() {
+    const card = deck[cardIndex];
+    if (!card) return;
+    document.getElementById('flashFront').textContent = card.front;
+    document.getElementById('flashBack').textContent = card.back;
+    document.getElementById('flashCurrent').textContent = cardIndex + 1;
+    document.getElementById('flashTotal').textContent = deck.length;
+
+    const rating = state.cardRatings[cardIndex];
+    document.getElementById('flashDeckStatus').textContent = rating
+      ? (rating === 'easy' ? '✓ Easy' : '⚠ Hard — review again')
+      : '';
+
+    const fc = document.getElementById('flashcard');
+    fc.classList.remove('flipped');
+    isFlipped = false;
+
+    // Update stats
+    let easy = 0, hard = 0;
+    Object.values(state.cardRatings).forEach(r => {
+      if (r === 'easy') easy++;
+      if (r === 'hard') hard++;
+    });
+    document.getElementById('easyCount').textContent = easy;
+    document.getElementById('hardCount').textContent = hard;
+  }
+
+  function flipCard() {
+    const fc = document.getElementById('flashcard');
+    isFlipped = !isFlipped;
+    fc.classList.toggle('flipped', isFlipped);
+
+    // Count as reviewed on first flip
+    const cardKey = 'card-' + cardIndex;
+    if (!state.reviewedFlashcards[cardKey]) {
+      state.reviewedFlashcards[cardKey] = true;
+      saveState();
+    }
+  }
+
+  function nextCard() {
+    cardIndex = (cardIndex + 1) % deck.length;
+    renderFlashcard();
+  }
+  function prevCard() {
+    cardIndex = (cardIndex - 1 + deck.length) % deck.length;
+    renderFlashcard();
+  }
+  function shuffleDeck() {
+    for (let i = deck.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [deck[i], deck[j]] = [deck[j], deck[i]];
+    }
+    cardIndex = 0;
+    state.cardRatings = {}; // reset ratings on shuffle
+    saveState();
+    renderFlashcard();
+    showToast('Deck shuffled! 🔀');
+  }
+  function markCard(level) {
+    state.cardRatings[cardIndex] = level;
+    const cardKey = 'card-' + cardIndex;
+    state.reviewedFlashcards[cardKey] = true;
+    saveState();
+    showToast(level === 'easy' ? 'Marked easy 😎' : 'Marked hard — try again 💪');
+    // Auto-advance
+    setTimeout(nextCard, 400);
+  }
+
+  // Expose to global for onclicks
+  window.flipCard = flipCard;
+  window.nextCard = nextCard;
+  window.prevCard = prevCard;
+  window.shuffleDeck = shuffleDeck;
+  window.markCard = markCard;
+
+  // ===================== RANDOM QUESTIONS =====================
+
+  let currentRandomCat = 'all';
+  let seenQuestions = new Set();
+  let currentRandomIdx = -1;
+
+  function filteredQuestions() {
+    return currentRandomCat === 'all'
+      ? RANDOM_QUESTIONS
+      : RANDOM_QUESTIONS.filter(q => q.category === currentRandomCat);
+  }
+
+  function generateRandomQuestion() {
+    const pool = filteredQuestions();
+    if (pool.length === 0) return;
+
+    // Reset if we've seen all
+    if (seenQuestions.size >= pool.length) {
+      seenQuestions.clear();
+      showToast('New round! All questions unlocked.');
+    }
+
+    // Pick an unseen one
+    let attempts = 0;
+    let idx;
+    do {
+      idx = Math.floor(Math.random() * pool.length);
+      attempts++;
+    } while (seenQuestions.has(pool[idx].q) && attempts < 100);
+
+    seenQuestions.add(pool[idx].q);
+    currentRandomIdx = idx;
+
+    const q = pool[idx];
+    document.getElementById('randomCategory').textContent = q.category.toUpperCase();
+    document.getElementById('randomDiff').innerHTML = `<span class="pill pill-${q.difficulty.toLowerCase()}">${q.difficulty}</span>`;
+    document.getElementById('randomQuestion').textContent = q.q;
+    document.getElementById('randomAnswer').textContent = q.a;
+    document.getElementById('randomAnswer').classList.add('hidden-section');
+    document.getElementById('showAnswerBtn').textContent = 'Show Answer';
+
+    document.getElementById('randomProgress').textContent = seenQuestions.size;
+    document.getElementById('randomTotal').textContent = pool.length;
+  }
+
+  function toggleRandomAnswer() {
+    if (currentRandomIdx < 0) {
+      generateRandomQuestion();
+      return;
+    }
+    const ans = document.getElementById('randomAnswer');
+    const btn = document.getElementById('showAnswerBtn');
+    if (ans.classList.contains('hidden-section')) {
+      ans.classList.remove('hidden-section');
+      btn.textContent = 'Hide Answer';
+    } else {
+      ans.classList.add('hidden-section');
+      btn.textContent = 'Show Answer';
+    }
+  }
+
+  function nextRandomQuestion() {
+    generateRandomQuestion();
+  }
+
+  window.generateRandomQuestion = generateRandomQuestion;
+  window.toggleRandomAnswer = toggleRandomAnswer;
+  window.nextRandomQuestion = nextRandomQuestion;
+
+  document.querySelectorAll('.cat-filter').forEach(btn => {
+    btn.addEventListener('click', () => {
+      currentRandomCat = btn.dataset.cat;
+      document.querySelectorAll('.cat-filter').forEach(b => {
+        b.classList.remove('active-filter', 'bg-[#FFD60A]');
+        b.classList.add('bg-white');
+      });
+      btn.classList.add('active-filter', 'bg-[#FFD60A]');
+      btn.classList.remove('bg-white');
+      seenQuestions.clear();
+      currentRandomIdx = -1;
+      document.getElementById('randomProgress').textContent = 0;
+      document.getElementById('randomTotal').textContent = filteredQuestions().length;
+    });
+  });
+
+  // ===================== PROGRESS =====================
+
+  function totalExercises() {
+    return Object.values(EXERCISES).reduce((n, arr) => n + arr.length, 0);
+  }
+
+  function renderProgress() {
+    const exDone = Object.keys(state.completedExercises).length;
+    const exTotal = totalExercises();
+    const probDone = Object.keys(state.solvedProblems).length;
+    const probTotal = PROBLEMS.length;
+    const flashDone = Object.keys(state.reviewedFlashcards).length;
+    const flashTotal = FLASHCARDS.length;
+    const projDone = Object.keys(state.startedProjects).length;
+    const projTotal = PROJECTS.length;
+
+    const totalDone = exDone + probDone + flashDone + projDone;
+    const totalAll = exTotal + probTotal + flashTotal + projTotal;
+    const pct = totalAll === 0 ? 0 : Math.round((totalDone / totalAll) * 100);
+
+    document.getElementById('overallPercent').textContent = pct + '%';
+    document.getElementById('overallProgressBar').style.width = pct + '%';
+    document.getElementById('overallSummary').textContent = `${totalDone} of ${totalAll} items completed`;
+
+    document.getElementById('exDone').textContent = exDone;
+    document.getElementById('exTotal').textContent = exTotal;
+    document.getElementById('exProgress').style.width = exTotal === 0 ? '0%' : ((exDone / exTotal) * 100) + '%';
+
+    document.getElementById('probDone').textContent = probDone;
+    document.getElementById('probTotal').textContent = probTotal;
+    document.getElementById('probProgress').style.width = probTotal === 0 ? '0%' : ((probDone / probTotal) * 100) + '%';
+
+    document.getElementById('flashDone').textContent = flashDone;
+    document.getElementById('flashTotalP').textContent = flashTotal;
+    document.getElementById('flashProgress').style.width = flashTotal === 0 ? '0%' : ((flashDone / flashTotal) * 100) + '%';
+
+    document.getElementById('projDone').textContent = projDone;
+    document.getElementById('projTotal').textContent = projTotal;
+    document.getElementById('projProgress').style.width = projTotal === 0 ? '0%' : ((projDone / projTotal) * 100) + '%';
+
+    // Achievements
+    const achievements = [
+      { id: 'first-ex', label: 'First Step', desc: 'Complete 1 exercise', unlocked: exDone >= 1, emoji: '👶' },
+      { id: 'ex-5', label: 'Getting Warm', desc: 'Complete 5 exercises', unlocked: exDone >= 5, emoji: '🔥' },
+      { id: 'first-prob', label: 'Problem Solver', desc: 'Solve 1 challenge', unlocked: probDone >= 1, emoji: '🧠' },
+      { id: 'prob-5', label: 'Puzzle Master', desc: 'Solve 5 challenges', unlocked: probDone >= 5, emoji: '🏆' },
+      { id: 'first-proj', label: 'Builder', desc: 'Start a project', unlocked: projDone >= 1, emoji: '🛠️' },
+      { id: 'flash-10', label: 'Card Shark', desc: 'Review 10 flashcards', unlocked: flashDone >= 10, emoji: '🃏' },
+      { id: 'halfway', label: 'Halfway Hero', desc: 'Reach 50% overall', unlocked: pct >= 50, emoji: '⭐' },
+      { id: 'champion', label: 'JS Champion', desc: 'Reach 100% overall', unlocked: pct >= 100, emoji: '👑' },
+    ];
+
+    const grid = document.getElementById('achievementsGrid');
+    grid.innerHTML = '';
+    achievements.forEach(a => {
+      const el = document.createElement('div');
+      el.className = 'brutal-card p-4 text-center ' + (a.unlocked ? 'bg-[#FFD60A]' : 'bg-gray-100 opacity-60');
+      el.innerHTML = `
+        <div class="text-3xl mb-2">${a.unlocked ? a.emoji : '🔒'}</div>
+        <div class="font-bold text-sm">${a.label}</div>
+        <div class="text-xs text-gray-700 mt-1">${a.desc}</div>
+      `;
+      grid.appendChild(el);
+    });
+  }
+
+  function confirmReset() {
+    document.getElementById('resetConfirm').classList.remove('hidden-section');
+  }
+  function cancelReset() {
+    document.getElementById('resetConfirm').classList.add('hidden-section');
+  }
+  function doReset() {
+    state = { ...defaultState };
+    saveState();
+    document.getElementById('resetConfirm').classList.add('hidden-section');
+    renderProgress();
+    renderExerciseList();
+    renderProblems();
+    renderProjects();
+    renderFlashcard();
+    showToast('Progress reset. Fresh start! ✨');
+  }
+  window.confirmReset = confirmReset;
+  window.cancelReset = cancelReset;
+  window.doReset = doReset;
+  window.navigateTo = navigateTo;
+
+  // ===================== UTILS =====================
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+  }
+
+  // ===================== ELEMENT SDK =====================
+
+  const defaultConfig = {
+    site_title: 'JavaScript Practice Hub',
+    site_tagline: 'Learn · Practice · Master',
+    hero_description: "Your personal dashboard to practice daily drills, solve challenges, flip flashcards, and build real projects — all in one place."
+  };
+
+  function applyConfig(config) {
+    const title = config.site_title || defaultConfig.site_title;
+    const tagline = config.site_tagline || defaultConfig.site_tagline;
+    const heroDesc = config.hero_description || defaultConfig.hero_description;
+
+    document.getElementById('headerTitle').textContent = title;
+    document.getElementById('headerTagline').textContent = tagline;
+    document.getElementById('heroDescription').textContent = heroDesc;
+    document.title = title;
+  }
+
+  if (window.elementSdk) {
+    window.elementSdk.init({
+      defaultConfig,
+      onConfigChange: async (config) => {
+        applyConfig(config);
+      },
+      mapToCapabilities: () => ({
+        recolorables: [],
+        borderables: [],
+        fontEditable: undefined,
+        fontSizeable: undefined
+      }),
+      mapToEditPanelValues: (config) => new Map([
+        ['site_title', config.site_title || defaultConfig.site_title],
+        ['site_tagline', config.site_tagline || defaultConfig.site_tagline],
+        ['hero_description', config.hero_description || defaultConfig.hero_description]
+      ])
+    });
+  }
+
+  // ===================== INIT =====================
+
+  renderExerciseTabs();
+  renderExerciseList();
+  renderProblems();
+  renderProjects();
+  renderFlashcard();
+  document.getElementById('randomTotal').textContent = RANDOM_QUESTIONS.length;
+
+  // Set initial active nav
+  document.querySelector('.nav-btn[data-page="home"]').classList.add('active');
+
+  // Initialize all Lucide icons
+  lucide.createIcons();
+</script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9f3661dee71a20e7',t:'MTc3NzM4MjYxNS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
